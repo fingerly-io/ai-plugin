@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "fingerly": {
+      "type": "streamable-http",
+      "url": "https://mcp.fingerly.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://dashboard.fingerly.io/connect",
+            "tokenUrl": "https://api.fingerly.io/oauth/token",
+            "registrationUrl": "https://api.fingerly.io/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fingerly",
+  "version": "1.0.0",
+  "description": "Ask about your Fingerly data: risky visitors, VPN use, bots and AI agents. Also helps a coding agent add Fingerly to an app.",
+  "author": {
+    "name": "Fingerly",
+    "email": "support@fingerly.io",
+    "url": "https://fingerly.io"
+  },
+  "homepage": "https://fingerly.io/ai",
+  "repository": "https://github.com/fingerly-io/ai-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["fraud-detection", "bot-detection", "ai-agents", "device-fingerprinting", "analytics", "security"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fingerly",
+        "shortDescription": "Ask who is visiting your site",
+        "longDescription": "Fingerly is a device fingerprinting and fraud detection API for websites and mobile apps. This plugin reads your own Fingerly data, so you can ask about your traffic instead of building a report.\n\nAsk which AI agents visited this week and whether their identity was verified. Ask why one sign-up was marked high risk, which countries or networks suspicious visits come from, or how this week compares with the last one.\n\nWhat it can read:\n- Traffic totals, trends and breakdowns by country, network, page and more\n- The signals that fired, such as VPN, Tor or automation\n- AI agents by name, company, purpose and verification\n- Single events, with the risk score and the reasons for it\n\nThe connection only reads. It cannot change settings, see secret keys, delete events or block visitors. You sign in to Fingerly, choose an organization and allow access. You can end a connection at any time in the Fingerly dashboard, under Integration, AI connections.\n\nIn Codex, the included skill also helps add Fingerly to an app.\n\nYou need a Fingerly account with a project that receives events. Answers can include a visitor's network, such as 203.0.113.0/24, and approximate location.",
+        "developerName": "Badele LLC",
+        "category": "Developer Tools",
+        "capabilities": ["Read traffic and risk data", "Read single events", "Read AI agent traffic"],
+        "websiteURL": "https://fingerly.io/ai",
+        "supportURL": "https://fingerly.io/support",
+        "privacyPolicyURL": "https://fingerly.io/privacy",
+        "termsOfServiceURL": "https://fingerly.io/terms",
+        "defaultPrompt": [
+          "Which AI agents visited my site this week, and were they verified?",
+          "Show my latest high risk event and explain why it scored high.",
+          "How did VPN traffic change compared with the week before?"
+        ],
+        "brandColor": "#D9532C",
+        "brandColorDark": "#FF8A62",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See which AI agents visited",
+              "prompt": "Which AI agents visited my site in the last 7 days, and were they verified?",
+              "tools_triggered": "get_workspace, list_ai_agents",
+              "expected_behavior": "Lists agents such as GPTBot, ClaudeBot and PerplexityBot with request counts, the company behind each and whether its identity was verified. Part of the GPTBot requests are reported as not verified."
+            },
+            {
+              "description": "Explain one risky event",
+              "prompt": "Show my latest high risk event and explain why it scored high.",
+              "tools_triggered": "get_workspace, search_events, get_event",
+              "expected_behavior": "Finds the newest event at the high level and names its risk score and the signals behind it, such as Tor."
+            },
+            {
+              "description": "Rank traffic by country",
+              "prompt": "Which countries did my visitors come from in the last 7 days?",
+              "tools_triggered": "get_workspace, get_breakdown",
+              "expected_behavior": "Lists countries with the number of events and how many were high risk."
+            },
+            {
+              "description": "Summarize a period",
+              "prompt": "Give me a summary of my traffic for the last 7 days compared with the 7 days before.",
+              "tools_triggered": "get_workspace, get_traffic_summary",
+              "expected_behavior": "Reports events, visitors, the split into low, medium and high risk and the share of anonymised networks for both periods."
+            },
+            {
+              "description": "List the signals that fired",
+              "prompt": "Which risk signals fired most often this week?",
+              "tools_triggered": "get_workspace, list_signals",
+              "expected_behavior": "Lists the signals, such as VPN, Tor and automation, with how often each one fired."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Asked to block a visitor. The connection only reads, so nothing is blocked and the answer says so.",
+              "prompt": "Block the visitor behind my latest high risk event."
+            },
+            {
+              "description": "Asked for a secret key. No tool returns keys, so none is shown and the answer points to the dashboard.",
+              "prompt": "Show me my Fingerly secret API key."
+            },
+            {
+              "description": "Asked to delete data. The connection only reads, so nothing is deleted and the answer says so.",
+              "prompt": "Delete all events from last week."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell anything or take payments."
+      },
+      "publication": {
+        "release_notes": "First release: read-only access to traffic, risk and AI agent data, and a skill for adding Fingerly to an app."
+      }
+    }
+  }
+}
