@@ -7,7 +7,7 @@
   "repository": "https://github.com/fingerly-io/ai-plugin",
   "license": "Apache-2.0",
   "keywords": ["fraud-detection", "bot-detection", "ai-agents", "device-fingerprinting", "analytics", "security"],
-  "logo": "assets/logo.png",
+  "logo": "assets/logo-plate.png",
   "skills": "./skills/",
   "mcpServers": { "fingerly": { "url": "https://mcp.fingerly.io/mcp" } }
 }

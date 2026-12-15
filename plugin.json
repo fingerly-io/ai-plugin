@@ -32,8 +32,8 @@
         ],
         "brandColor": "#D9532C",
         "brandColorDark": "#FF8A62",
-        "composerIcon": "./assets/logo.png",
-        "logo": "./assets/logo.png"
+        "composerIcon": "./assets/logo-plate.png",
+        "logo": "./assets/logo-plate.png"
       },
       "review": {
         "test_cases": {
