@@ -1,0 +1,13 @@
+{
+  "name": "fingerly",
+  "version": "1.0.0",
+  "description": "Ask about your Fingerly data: risky visitors, VPN use, bots and AI agents. Also helps the agent add Fingerly to an app.",
+  "author": { "name": "Fingerly", "email": "support@fingerly.io" },
+  "homepage": "https://fingerly.io/ai",
+  "repository": "https://github.com/fingerly-io/ai-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["fraud-detection", "bot-detection", "ai-agents", "device-fingerprinting", "analytics", "security"],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": { "fingerly": { "url": "https://mcp.fingerly.io/mcp" } }
+}
