@@ -36,8 +36,9 @@ Ask which action to start with if the user has not said: sign-up, login, checkou
 | Any other web page | `@fingerly/web-js` | https://docs.fingerly.io/docs/quick-start.md |
 | iOS | Swift package | https://docs.fingerly.io/docs/device-fingerprinting-ios.md |
 | Android | Maven dependency | https://docs.fingerly.io/docs/device-fingerprinting-android.md |
-| React Native | npm package | https://docs.fingerly.io/docs/device-fingerprinting-react-native.md |
-| Flutter | pub package | https://docs.fingerly.io/docs/device-fingerprinting-flutter.md |
+| React Native | `@fingerly/react-native` | https://docs.fingerly.io/docs/device-fingerprinting-react-native.md |
+| Flutter | `fingerly_flutter` | https://docs.fingerly.io/docs/device-fingerprinting-flutter.md |
+| Lynx | `@fingerly/lynx` | https://docs.fingerly.io/docs/sdks/lynx.md |
 
 On the server, use `@fingerly/node` for Node.js. For Python, Go, Java, .NET, PHP, Ruby and Rust, see https://docs.fingerly.io/docs/server-side-verification.md
 
@@ -46,7 +47,7 @@ On the server, use `@fingerly/node` for Node.js. For Python, Go, Java, .NET, PHP
 This part is the user's, in the dashboard at https://dashboard.fingerly.io:
 
 1. Sign in and create a project.
-2. Under **Integration > SDK keys**, create a **public** key in the **development** environment. For a web app, add the exact origin it runs on, such as `http://localhost:3000`. A public key with no allowed origins refuses every browser request.
+2. Under **Integration > SDK keys**, create a **public** key in the **development** environment. For a web app, add the exact origin it runs on, such as `http://localhost:3000`. A public key with no allowed origins refuses every browser request. For a mobile app, add its Android package name or its Apple app ID.
 3. Create a **secret** key in the same environment and store it as `FINGERLY_SECRET_KEY`. It is shown once.
 
 Development keys are free. Write the code while the user does this.
@@ -61,7 +62,8 @@ Development keys are free. Write the code while the user does this.
 Handle every answer on the server:
 
 - **Pending**: the result is not recorded yet. Retry after the seconds it names. This is not a verdict.
-- **No usable identification**, or no request ID: missing evidence, not proof of fraud. Ask for one more check. Do not block.
+- **No usable identification**, not scored, or no request ID: missing evidence, not proof of fraud. Ask for one more check. Do not block.
+- **Refused**, because the request ID is unknown, too old, carries another tag or was already used: it does not prove this action. Do not carry the action out on it. Ask for a new check.
 - **Verified**: read `event.risk.level`. Log what you would have done before enforcing it, and agree the policy with the user.
 
 If Fingerly cannot be reached from the client, the app's own request must still go through, without a request ID.
