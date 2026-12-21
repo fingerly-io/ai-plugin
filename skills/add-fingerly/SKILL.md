@@ -62,7 +62,7 @@ Handle every answer on the server:
 
 - **Pending**: the result is not recorded yet. Retry after the seconds it names. This is not a verdict.
 - **No usable identification**, or no request ID: missing evidence, not proof of fraud. Ask for one more check. Do not block.
-- **Verified**: read `suspect_level`. Log what you would have done before enforcing it, and agree the policy with the user.
+- **Verified**: read `event.risk.level`. Log what you would have done before enforcing it, and agree the policy with the user.
 
 If Fingerly cannot be reached from the client, the app's own request must still go through, without a request ID.
 
